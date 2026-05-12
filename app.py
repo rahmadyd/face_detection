@@ -12,7 +12,7 @@ if haar_cascade.empty():
     print("ERROR: File haarcascade tidak ditemukan!")
     exit()
 
-#loading the image path into file_name variable - replace "insert_ur_image_here" with the path to ur image
+#loading the image path into file_name variable
 file_name = "D:/projects/face_detection/image copy.png"
 
 #reading the image 
@@ -31,18 +31,13 @@ faces = haar_cascade.detectMultiScale(
     gray_img, scaleFactor = 1.05, minNeighbors = 5, minSize = (100,100)
 )
 
-
 i = 0
 # for each face detected
-for x, y, w, h, in faces:
-    #crop the image to select only the face
-    cropped_img = img[y : y + h, x : x + w]
-    #loading  the target  img path into target file naem variable - replace "insert_ur_image_in_here" with the path to ur image
+for x, y, w, h in faces:  # HAPUS koma setelah h
+    # PERUBAHAN: Crop dari gray_img (grayscale) bukan dari img
+    cropped_img = gray_img[y : y + h, x : x + w]  # <-- GANTI img jadi gray_img
     target_file_name = "stored-faces/" + str(i) + '.jpg'
-    cv2.imwrite(
-        target_file_name,
-        cropped_img,
-    )
-    i = i + 1;
+    cv2.imwrite(target_file_name, cropped_img)
+    i = i + 1
 
-print(f"Berhasil mendeteksi dan menyimpan {i} wajah")
+print(f"Berhasil mendeteksi dan menyimpan {i} wajah (dalam GRAYSCALE)")
